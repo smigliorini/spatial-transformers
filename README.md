@@ -158,10 +158,22 @@ If CUDA out-of-memory errors occur in the polygon encoder, reduce:
 
 ```python
 POLYGON_BATCH_SIZE
+SAMPLING_TRAIN_VERTICES_PER_POLYGON
+SAMPLING_EVAL_VERTICES_PER_POLYGON
 SPARSE_TRAIN_VERTICES_PER_POLYGON
 SPARSE_VERTEX_BOUNDARY_WINDOW
 SPARSE_VERTEX_SPATIAL_K
 ```
+
+For complex real polygons in dense sampling mode, a safe starting point is:
+
+```python
+POLYGON_BATCH_SIZE = 1
+SAMPLING_TRAIN_VERTICES_PER_POLYGON = 64
+SAMPLING_EVAL_VERTICES_PER_POLYGON = 128
+```
+
+The training and embedding code also skips degenerate polygons that become invalid after duplicate-closing-vertex removal, cleaning, or vertex sampling. If all polygons in a dataset are filtered out, that dataset is skipped rather than stopping the experiment.
 
 If CUDA out-of-memory errors occur in the dataset encoder, reduce:
 
